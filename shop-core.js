@@ -5,5 +5,14 @@ globalThis.FashionShop=(()=>{
  function normalize(lines,products){const out=[];if(!Array.isArray(lines))return out;for(const l of lines.slice(0,200)){const p=products.find(p=>p.id===l?.productId),v=p?.variants.find(v=>v.id===l?.variantId);if(!v||v.status==='unavailable'||!Number.isSafeInteger(l.quantity)||l.quantity<1)continue;const prior=out.find(l=>l.variantId===v.id),quantity=Math.min(v.stock,l.quantity+(prior?.quantity||0));if(prior)prior.quantity=quantity;else out.push({productId:p.id,variantId:v.id,quantity});}return out;}
  function add(lines,products,productId,variantId,quantity=1){const p=products.find(p=>p.id===productId),v=p?.variants.find(v=>v.id===variantId);if(!v||v.status==='unavailable'||!Number.isSafeInteger(quantity)||quantity<1)throw Error('Выберите доступный вариант');const clean=normalize(lines,products);if((clean.find(l=>l.variantId===variantId)?.quantity||0)+quantity>v.stock)throw Error('Достигнут тестовый лимит количества');return normalize([...clean,{productId,variantId,quantity}],products);}
  const total=(lines,products)=>normalize(lines,products).reduce((sum,l)=>sum+products.find(p=>p.id===l.productId).price*l.quantity,0);
- return {money,enrich,filter,normalize,add,total};
+ function cartChoices(variants,size='',color=''){
+  const available=variants.filter(v=>v.stock>0&&v.status!=='unavailable');
+  const sizes=[...new Set(available.map(v=>v.size))];
+  const selectedSize=sizes.includes(size)?size:sizes.length===1?sizes[0]:'';
+  const matching=available.filter(v=>!selectedSize||v.size===selectedSize);
+  const colors=[...new Set(matching.map(v=>v.color))];
+  const selectedColor=colors.includes(color)?color:(matching.find(v=>v.status==='stock')||matching[0])?.color||'';
+  return {sizes,colors,size:selectedSize,color:selectedColor,variant:matching.find(v=>v.size===selectedSize&&v.color===selectedColor)};
+ }
+ return {money,enrich,filter,normalize,add,total,cartChoices};
 })();

@@ -20,3 +20,5 @@ html[lang=ka] body{font-family:'Noto Sans Georgian',system-ui,sans-serif}html[la
 .card-actions [data-favorite]:hover,.product-detail [data-favorite]:hover{border-color:currentColor}
 .card-actions a:hover,.section-heading>a:hover{text-decoration:underline;text-underline-offset:.3em}
 @media(max-width:600px){.card-actions{flex-direction:column;align-items:flex-start;gap:3px}.card-actions>a{min-height:28px;display:inline-flex;align-items:center}.card-actions [data-favorite]{padding-inline:.3rem}}
+
+.product-detail #add-cart{min-height:44px}.product-detail .add-result{color:var(--accent);margin:10px 0}.product-detail .add-result a{text-decoration:underline;text-underline-offset:.25em}.product-detail #variant-status{font-size:13px}
