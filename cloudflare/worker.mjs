@@ -65,10 +65,6 @@ export default {
     if(url.pathname.startsWith('/api/')||url.pathname.startsWith('/assets/uploads/')) {
       return env.FASHION_STORE.getByName('fashion-v1').fetch(req);
     }
-    if(url.pathname==='/admin') {
-      if(!['GET','HEAD'].includes(req.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
-      return Response.redirect(new URL('/admin.html',url),302);
-    }
     return env.ASSETS.fetch(req);
   }
 };

@@ -9,7 +9,7 @@
   "assets": {
     "directory": "./.cf-build/public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/assets/uploads/*", "/admin"]
+    "run_worker_first": ["/api/*", "/assets/uploads/*"]
   },
   "durable_objects": {
     "bindings": [{"name":"FASHION_STORE","class_name":"FashionStore"}]

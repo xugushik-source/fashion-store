@@ -17,7 +17,7 @@ async function start({enableTestOrders=true}={}){
   compatibilityDate:'2026-12-07',compatibilityFlags:['nodejs_compat'],
   durableObjects:{FASHION_STORE:{className:'FashionStore',useSQLite:true}},
 
-  assets:{directory:'.cf-build/public',binding:'ASSETS',routerConfig:{has_user_worker:true},run_worker_first:['/api/*','/assets/uploads/*','/admin']},
+  assets:{directory:'.cf-build/public',binding:'ASSETS',routerConfig:{has_user_worker:true},run_worker_first:['/api/*','/assets/uploads/*']},
   bindings:{FASHION_OWNER_NAME:username,FASHION_OWNER_CREDENTIAL:credential,...enableTestOrders&&{FASHION_TEST_ORDERS:'enable'}}
  }),resourcePersistencePath:dir});
  await simulator.ready;
@@ -36,6 +36,7 @@ async function login() {
 try {
  await start();
  assert.match(await (await call('/')).text(),/FASHION/);
+ const admin=await call('/admin');assert.equal(admin.status,200);assert.match(await admin.text(),/Вход администратора/);
  const health=await json('/api/health');assert.equal(health.demo,true);
  assert.equal((await call('/backend/database.mjs')).status,404);
  const p=await json('/api/catalog');
