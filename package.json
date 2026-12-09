@@ -8,9 +8,17 @@
     "check": "node scripts/check.mjs",
     "init": "node manage.mjs",
     "backup": "node manage.mjs backup",
-    "user": "node create-user.mjs"
+    "user": "node create-user.mjs",
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy",
+    "check:cloudflare": "npm run build:cloudflare && wrangler deploy --dry-run --outdir .cf-build/bundle",
+    "test:cloudflare": "npm run check:cloudflare && node scripts/smoke-cloudflare.mjs"
   },
   "engines": {
     "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261207.1",
+    "wrangler": "4.172.1"
   }
 }

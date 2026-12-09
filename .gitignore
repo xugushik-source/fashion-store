@@ -6,3 +6,11 @@ node_modules/
 *.log
 data/
 assets/uploads/
+
+# Local Cloudflare tooling, generated assets and secrets
+/node_modules/
+/.wrangler/
+/.dev.vars*
+/.env.*
+!/.env.example
+/.cf-build/
